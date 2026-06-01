@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Auto Scaling Demo</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 700px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0px 15px 35px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ff9900;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .info-cards {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 15px;
+            min-width: 140px;
+            border-left: 5px solid #2563eb;
+        }
+
+        .card h3 {
+            color: #2563eb;
+            margin-bottom: 5px;
+        }
+
+        .card p {
+            color: #555;
+            font-size: 14px;
+        }
+
+        button {
+            background: #ff9900;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #e68900;
+            transform: translateY(-2px);
+        }
+
+        #users {
+            list-style: none;
+            margin-top: 25px;
+        }
+
+        #users li {
+            background: #eef4ff;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #2563eb;
+            text-align: left;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 12px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        @media(max-width:600px) {
+            .container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="badge">
+            🚀 AWS Cloud Project
+        </div>
+
+        <h1>AWS Auto Scaling Monolithic Application</h1>
+
+        <p class="subtitle">
+            This application demonstrates AWS Auto Scaling Groups,
+            Launch Templates, CloudWatch Monitoring, SNS Notifications,
+            and Load Balancing using a simple monolithic architecture.
+        </p>
+
+        <div class="info-cards">
+
+            <div class="card">
+                <h3>EC2</h3>
+                <p>Ubuntu Server</p>
+            </div>
+
+            <div class="card">
+                <h3>ASG</h3>
+                <p>Auto Scaling</p>
+            </div>
+
+            <div class="card">
+                <h3>SNS</h3>
+                <p>Email Alerts</p>
+            </div>
+
+            <div class="card">
+                <h3>AWS</h3>
+                <p>CloudWatch</p>
+            </div>
+
+        </div>
+
+        <button onclick="loadUsers()">
+            Load Users
+        </button>
+
+        <ul id="users"></ul>
+
+        <div class="status">
+            ✅ Application Status: Healthy
+        </div>
+
+        <div class="footer">
+            Powered by AWS EC2 | Auto Scaling | CloudWatch | SNS
+        </div>
+
+    </div>
+
+    <script>
+
+        async function loadUsers() {
+
+            try {
+
+                const response = await fetch('/api/users');
+                const users = await response.json();
+
+                let html = "";
+
+                users.forEach(user => {
+                    html += `
+                        <li>
+                            👤 <strong>${user.name}</strong><br>
+                            User ID: ${user.id}
+                        </li>
+                    `;
+                });
+
+                document.getElementById("users").innerHTML = html;
+
+            } catch (error) {
+
+                document.getElementById("users").innerHTML =
+                    "<li>❌ Unable to load users.</li>";
+            }
+        }
+
+    </script>
+
+</body>
+</html>
