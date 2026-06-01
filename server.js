@@ -25,6 +25,22 @@ app.get("/api/users", (req, res) => {
     ]);
 });
 
+
+app.get("/stress", (req, res) => {
+
+    let count = 0;
+
+    for (let i = 0; i < 1000000000; i++) {
+        count += i;
+    }
+
+    res.send("CPU Load Generated");
+});
+
 app.listen(80, () => {
     console.log("Application running on Port 80");
 });
+
+
+
+//temp testing
